@@ -1,0 +1,9 @@
+Package: com.mnbkoy.no3dots
+Name: No3Dots
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Keep Split View & Slide Over multitasking while hiding the annoying 3-dots top button.
+Maintainer: mnbkoy
+Author: mnbkoy
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
