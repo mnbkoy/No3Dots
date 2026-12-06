@@ -1,0 +1,20 @@
+name: Build Tweak
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos & Build
+        run: |
+          brew install ldid dpkg
+          git clone --recursive https://github.com/theos/theos.git ~/theos
+          mkdir -p ~/theos/sdks
+          curl -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" -L "https://github.com/theos/sdks/archive/master.tar.gz" | tar -xz -C ~/theos/sdks --strip-components=1
+          export THEOS=~/theos
+          make package
+      - name: Upload DEB
+        uses: actions/upload-artifact@v4
+        with:
+          name: No3Dots-deb
+          path: packages/*.deb
